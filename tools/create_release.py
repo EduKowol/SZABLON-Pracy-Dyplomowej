@@ -59,9 +59,10 @@ RESOURCE_DIRS = (
     "tables",
 )
 DEFAULT_ARCHIVES = {
-    "local": Path("dist/szablon-pracy-dyplomowej-local.zip"),
-    "online": Path("dist/szablon-pracy-dyplomowej-online.zip"),
+    "basic": Path("dist/szablon-pracy-dyplomowej-basic.zip"),
+    "latexmk": Path("dist/szablon-pracy-dyplomowej-latexmk.zip"),
 }
+TARGET_ALIASES = {"online": "basic", "local": "latexmk"}
 
 
 def parse_args() -> argparse.Namespace:
@@ -78,8 +79,8 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--target",
-        choices=("local", "online"),
-        help="wariant paczki; bez tej opcji program zapyta o wybór",
+        choices=(*DEFAULT_ARCHIVES, *TARGET_ALIASES),
+        help="wariant paczki: basic albo latexmk (aliasy: online i local)",
     )
     parser.add_argument(
         "--project-root",
@@ -92,22 +93,22 @@ def parse_args() -> argparse.Namespace:
 
 def choose_target(requested: str | None) -> str:
     if requested:
-        return requested
+        return TARGET_ALIASES.get(requested, requested)
     if not sys.stdin.isatty():
         raise ValueError(
-            "Brak interaktywnego terminala. Podaj --target local albo --target online."
+            "Brak interaktywnego terminala. Podaj --target basic albo --target latexmk."
         )
 
     print("Wybierz wariant paczki startowej:")
-    print("  1. local  - komputer lokalny; zawiera latexmkrc i katalog build")
-    print("  2. online - Prism/Overleaf; bez lokalnego latexmkrc")
+    print("  1. basic   - podstawowa paczka do LuaLaTeX, bez latexmkrc")
+    print("  2. latexmk - zawiera konfigurację automatycznej kompilacji")
     while True:
         answer = input("Wariant [1/2, domyślnie 1]: ").strip().lower()
-        if answer in {"", "1", "local", "l"}:
-            return "local"
-        if answer in {"2", "online", "o"}:
-            return "online"
-        print("Wpisz 1 dla wariantu local albo 2 dla wariantu online.")
+        if answer in {"", "1", "basic", "online", "o"}:
+            return "basic"
+        if answer in {"2", "latexmk", "local", "l"}:
+            return "latexmk"
+        print("Wpisz 1 dla wariantu basic albo 2 dla wariantu latexmk.")
 
 
 def copy_required(source: Path, destination: Path) -> None:
@@ -179,8 +180,8 @@ należy uzupełnić dane w \texttt{config/metadata.tex}.
 
 
 def variant_readme(target: str) -> str:
-    if target == "local":
-        return """# Wariant lokalny
+    if target == "latexmk":
+        return """# Wariant z LatexMk
 
 Ta paczka zawiera `latexmkrc` i jest przeznaczona do kompilacji na komputerze.
 
@@ -200,23 +201,24 @@ latexmk main.tex
 
 LuaLaTeX oraz katalog `build/` zostaną wybrane automatycznie.
 """
-    return """# Wariant internetowy
+    return """# Wariant podstawowy
 
-Ta paczka jest przeznaczona do Prism, Overleaf lub podobnego edytora. Nie zawiera
-lokalnego pliku `latexmkrc`. Po imporcie ustaw:
+Paczkę można kompilować lokalnie przez LuaLaTeX albo zaimportować do Prism
+lub Overleaf. Nie zawiera pliku `latexmkrc`. W edytorze ustaw:
 
 - dokument główny: `main.tex`;
 - kompilator: LuaLaTeX.
 
-Katalogiem plików pomocniczych zarządza platforma internetowa. Lokalna
-instalacja Perla nie jest potrzebna.
+Przy kompilacji lokalnej, jeśli praca zawiera cytowania, uruchom kolejno
+LuaLaTeX, Biber, LuaLaTeX i ponownie LuaLaTeX. Perl nie jest potrzebny
+do bezpośredniego uruchamiania tych narzędzi.
 """
 
 
 def write_starter_tree(project_root: Path, staging: Path, target: str) -> None:
     for name in ROOT_FILES:
         copy_required(project_root / name, staging / name)
-    if target == "local":
+    if target == "latexmk":
         copy_required(project_root / "latexmkrc", staging / "latexmkrc")
     for name in SOURCE_DIRS:
         copy_required(project_root / name, staging / name)
@@ -239,6 +241,16 @@ def write_starter_tree(project_root: Path, staging: Path, target: str) -> None:
         (directory / ".gitkeep").touch()
 
     main_source = (project_root / "main.tex").read_text(encoding="utf-8")
+    if target == "basic":
+        main_source = main_source.replace(
+            "% !TeX TXS-program:compile = txs:///latexmk/{-pdf}",
+            "% !TeX program = lualatex",
+            1,
+        ).replace(
+            "% Kompilacja: latexmk main.tex (silnik LuaLaTeX wybiera latexmkrc)",
+            "% Kompilacja podstawowa: LuaLaTeX. Zobacz WARIANT.md.",
+            1,
+        )
     (staging / "main.tex").write_text(starter_main(main_source), encoding="utf-8")
 
 

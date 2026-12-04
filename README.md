@@ -143,22 +143,29 @@ tworzy polecenie:
 python tools/create_release.py
 ```
 
-Generator zapyta, czy utworzyć wariant `local`, przeznaczony do kompilacji na
-komputerze i zawierający `latexmkrc`, czy wariant `online` dla Prism i Overleaf,
-bez lokalnej konfiguracji LatexMk. Wynik otrzyma odpowiednio nazwę
-`dist/szablon-pracy-dyplomowej-local.zip` albo
-`dist/szablon-pracy-dyplomowej-online.zip`.
+Generator wymaga Pythona 3. Uruchom go z katalogu głównego repozytorium lub
+skorzystaj z gotowego archiwum w `dist/`.
+
+- `basic` (domyślny) tworzy `dist/szablon-pracy-dyplomowej-basic.zip` bez
+  `latexmkrc`. Nadaje się do lokalnej kompilacji przez LuaLaTeX oraz do Prism
+  i Overleaf.
+- `latexmk` tworzy `dist/szablon-pracy-dyplomowej-latexmk.zip` z plikiem
+  `latexmkrc` do automatycznej kompilacji lokalnej.
 
 W skrypcie lub automatyzacji wybór można podać bez pytania:
 
 ```text
-python tools/create_release.py --target local
-python tools/create_release.py --target online
+python tools/create_release.py --target basic
+python tools/create_release.py --target latexmk
+python tools/create_release.py --target basic --output dist/moj-szablon.zip
 ```
 
-Generator kopiuje wspólną konfigurację bez tworzenia odrębnej wersji stylu,
-dlatego oba warianty zawierają ten sam plik `main.tex` i te same źródła.
-Różnią się wyłącznie obecnością lokalnego pliku `latexmkrc`. Deklaracja
+Wcześniejsze wartości `online` i `local` nadal działają jako aliasy
+odpowiednio dla `basic` i `latexmk`.
+
+Oba warianty zawierają ten sam styl i te same źródła pracy. Wariant
+`basic` wskazuje LuaLaTeX w nagłówku `main.tex`, a `latexmk` korzysta
+z dyrektywy dla LatexMk i dołącza plik `latexmkrc`. Deklaracja
 `\documentclass` znajduje się bezpośrednio w `main.tex`, dzięki czemu edytory
 internetowe, w tym Prism, mogą poprawnie wykryć dokument główny.
 

@@ -107,7 +107,9 @@ Pełna wersja projektu zawiera przykłady przeznaczone do nauki. Polecenie gener
 python tools/create_release.py
 \end{lstlisting}
 
-Po uruchomieniu skrypt pyta o wariant paczki. Wariant \texttt{local} zawiera \texttt{latexmkrc} i tworzy archiwum \texttt{dist/szablon-pracy-dyplomowej-local.zip}. Wariant \texttt{online}, przeznaczony do Prism i Overleaf, pomija lokalną konfigurację LatexMk i tworzy \texttt{dist/szablon-pracy-dyplomowej-online.zip}. W automatyzacji wybór można przekazać przez \texttt{--target local} albo \texttt{--target online}.
+\ploren
+  {Domyślny wariant \texttt{basic} jest przeznaczony do lokalnej kompilacji przez LuaLaTeX lub pracy w edytorze internetowym. Wariant \texttt{latexmk} zawiera plik \texttt{latexmkrc} do automatycznej kompilacji. Gotowe paczki znajdują się w katalogu \texttt{dist/}. Pełne nazwy archiwów, polecenia generatora i przykład użycia opcji \texttt{--output} znajdziesz w sekcji „Czysta paczka startowa” pliku \texttt{README.md}.}
+  {The default \texttt{basic} variant is intended for local builds with LuaLaTeX or use in an online editor. The \texttt{latexmk} variant includes \texttt{latexmkrc} for automated builds. The archives are available in \texttt{dist/}. See the starter package section in \texttt{README.md} for the full archive names, generator commands and an example of the \texttt{--output} option.}
 
 Obie paczki zachowują wspólny styl, konfigurację dokumentu, strony początkowe, bibliografię, dokumentację i narzędzia, ale zawierają tylko jeden krótki rozdział. Nie są do nich kopiowane przykładowe załączniki, materiały demonstracyjne ani wynik kompilacji. Plik \texttt{WARIANT.md} przypomina ustawienia właściwe dla wybranego środowiska.
 
