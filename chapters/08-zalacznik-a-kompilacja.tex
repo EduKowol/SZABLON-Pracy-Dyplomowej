@@ -59,6 +59,12 @@ biber --version
 Każde polecenie powinno wyświetlić informację o wersji programu. Komunikat o nierozpoznanym poleceniu zwykle oznacza, że instalacja nie została zakończona albo nowy wpis w zmiennej \texttt{PATH} nie jest jeszcze widoczny w otwartym terminalu.
 
 \subsection{TeXstudio}
+\label{sec:kompilacja-texstudio}
+
+\noindent\textbf{\ploren{Uwaga dotycząca bibliografii.}{Note on the bibliography.}}
+\ploren
+  {Po zmianie pliku \texttt{bibliografia.bib} użyj polecenia \emph{Kompiluj i wyświetl}. LatexMk sam uruchomi Bibera, gdy będzie potrzebny. Osobne polecenie \emph{Bibliografia} (domyślnie \keys{F8}) uruchamia Bibera niezależnie i może zgłosić \texttt{Cannot find 'main.bcf'!}, ponieważ w tym szablonie plik pomocniczy znajduje się w katalogu \texttt{build/}.}
+  {After editing \texttt{bibliografia.bib}, use \emph{Build \& View}. LatexMk runs Biber when needed. The separate \emph{Bibliography} command (\keys{F8} by default) runs Biber independently and may report \texttt{Cannot find 'main.bcf'!} because this template stores the auxiliary file in \texttt{build/}.}
 
 TeXstudio jest edytorem, a nie dystrybucją TeX, dlatego samo jego zainstalowanie nie wystarcza do kompilacji. Aktualny instalator znajduje się na stronie \url{https://www.texstudio.org/}. Najpierw należy zainstalować MiKTeX, a następnie TeXstudio; ułatwia to automatyczne wykrycie programów kompilujących.
 

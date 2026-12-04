@@ -16,6 +16,17 @@
 \fi
 \usepackage{config/thesis-style}
 
+% Bibliografia pracy. TeXstudio rozpoznaje pakiet i plik .bib w tym miejscu.
+\usepackage[
+  backend=biber,
+  style=ieee,
+  citestyle=numeric-comp,
+  sorting=none,
+  sortcites=true,
+  giveninits=true
+]{biblatex}
+\addbibresource{bibliografia.bib}
+
 \begin{document}
 
 % === STRONY POCZĄTKOWE — NIE ZMIENIAJ KOLEJNOŚCI POLECEŃ ===

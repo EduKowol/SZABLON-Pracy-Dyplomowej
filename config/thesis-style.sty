@@ -49,19 +49,10 @@
 ]{hyperref}
 \RequirePackage{bookmark}
 \RequirePackage[nameinlink,noabbrev]{cleveref}
-\RequirePackage[
-  backend=biber,
-  style=ieee,
-  citestyle=numeric-comp,
-  sorting=none,
-  sortcites=true,
-  giveninits=true
-]{biblatex}
-\addbibresource{bibliografia.bib}
 % W wykazie bibliografii wyróżniamy wyłącznie autorów. Ustawienie jest lokalne
 % dla bibliografii, dlatego nie pogrubia nazwisk w cytowaniach w tekście.
-\AtBeginBibliography{%
-  \DeclareNameWrapperFormat{author}{\mkbibbold{#1}}%
+\AtBeginDocument{%
+  \AtBeginBibliography{\DeclareNameWrapperFormat{author}{\mkbibbold{#1}}}%
 }
 \pgfplotsset{compat=1.18}
 \usepgfplotslibrary{statistics}

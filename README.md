@@ -215,6 +215,18 @@ kompilacji, wybierz zgodę tylko dla tego dokumentu. Dyrektywa usuwa z
 wbudowanego polecenia wyłącznie opcję `-pdf`, aby nie wymuszać pdfLaTeX;
 pozostałe ustawienia przejmuje `latexmkrc`.
 
+Jeśli pliku `bibliografia.bib` nie widać w panelu **Struktura** pod
+**Bibliografia**, przejdź do **Opcje → Konfiguruj TeXstudio → Uzupełnianie**,
+zaznacz `biblatex.cwl`, kliknij **OK** i ponownie otwórz `main.tex`.
+To ustawienie pomaga edytorowi rozpoznać plik bibliografii. Podczas kompilacji
+bibliografię przetwarza Biber uruchamiany przez LatexMk.
+
+> **Uwaga dla użytkowników LatexMk.** Po zmianie `bibliografia.bib` użyj
+> polecenia **Kompiluj i wyświetl**. LatexMk sam uruchamia Bibera, gdy jest
+> potrzebny. Osobne polecenie **Bibliografia** (`F8` przy domyślnych skrótach)
+> uruchamia Bibera niezależnie i może zwrócić błąd `Cannot find 'main.bcf'!`,
+> ponieważ w tym szablonie plik pomocniczy znajduje się w katalogu `build/`.
+
 ## Struktura i utrzymanie
 
 - `main.tex` — kolejność elementów;
