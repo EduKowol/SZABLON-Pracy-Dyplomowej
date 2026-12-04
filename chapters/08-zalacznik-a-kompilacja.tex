@@ -45,7 +45,7 @@ Instalator należy pobrać z oficjalnej strony projektu MiKTeX: \url{https://mik
 
 \subsection{Perl}
 
-Program \texttt{latexmk}, używany w zalecanym przebiegu kompilacji szablonu, jest skryptem napisanym w języku Perl. W systemie Windows instalacja MiKTeX może zatem nie wystarczyć: potrzebny jest również działający interpreter Perl. Można zainstalować na przykład Strawberry Perl ze strony \url{https://strawberryperl.com/}. Po instalacji należy zamknąć i ponownie otworzyć terminal oraz TeXstudio, aby programy zobaczyły zaktualizowaną zmienną \texttt{PATH}. Sam LuaLaTeX nie wymaga Perla, lecz bez niego nie zadziała opisane w tym szablonie automatyczne budowanie przez \texttt{latexmk}. W Prism, Overleaf i podobnych edytorach internetowych nie instaluje się Perla lokalnie, ponieważ środowiskiem kompilacji zarządza platforma.
+Program \texttt{latexmk}, używany w zalecanym przebiegu kompilacji szablonu, jest skryptem napisanym w języku Perl. W systemie Windows instalacja MiKTeX może zatem nie wystarczyć: potrzebny jest również działający interpreter Perl. Można zainstalować na przykład Strawberry Perl ze strony \url{https://strawberryperl.com/}. Po instalacji należy zamknąć i ponownie otworzyć terminal oraz TeXstudio, aby programy zobaczyły zaktualizowaną zmienną \texttt{PATH}. Sam LuaLaTeX nie wymaga Perla, lecz bez niego nie zadziała opisane w tym szablonie automatyczne budowanie przez \texttt{latexmk}. W Overleaf i podobnych edytorach internetowych nie instaluje się Perla lokalnie, ponieważ środowiskiem kompilacji zarządza platforma.
 
 Po zakończeniu instalacji warto zamknąć i ponownie otworzyć terminal. Listing~\ref{lst:sprawdzenie-tex} pokazuje polecenia sprawdzające dostępność podstawowych programów w PowerShellu.
 
@@ -60,6 +60,10 @@ Każde polecenie powinno wyświetlić informację o wersji programu. Komunikat o
 
 \subsection{TeXstudio}
 \label{sec:kompilacja-texstudio}
+
+\ploren
+  {Jeśli zaczynasz od paczki \texttt{basic}, otwórz \texttt{main.tex} i wybierz LuaLaTeX. Po zmianie cytowań uruchom kolejno LuaLaTeX, Biber, LuaLaTeX i ponownie LuaLaTeX. Jeśli korzystasz z paczki \texttt{latexmk} lub pełnego szablonu, wystarczy uruchomić LatexMk.}
+  {If you are starting with the \texttt{basic} package, open \texttt{main.tex} and select LuaLaTeX. After changing citations, run LuaLaTeX, Biber, LuaLaTeX and LuaLaTeX again. With the \texttt{latexmk} package or the full template, run LatexMk once.}
 
 \noindent\textbf{\ploren{Uwaga dotycząca bibliografii.}{Note on the bibliography.}}
 \ploren
@@ -93,9 +97,13 @@ Przed rozpoczęciem pisania należy:
 
 \section{Overleaf i inne edytory internetowe}
 
+\ploren
+  {Paczka \texttt{basic} jest zalecana na początek zarówno do lokalnej pracy z LuaLaTeX, jak i do pracy w Overleaf. Przy ręcznym przenoszeniu projektu do Overleaf pomiń lokalny plik \texttt{latexmkrc} i katalog \texttt{build/}. Overleaf zarządza kompilacją i uruchamia Bibera w razie potrzeby.}
+  {The \texttt{basic} package is recommended for beginners, both for working locally with LuaLaTeX and for working in Overleaf. If you upload the project to Overleaf manually, omit the local \texttt{latexmkrc} file and \texttt{build/} directory. Overleaf manages the build and runs Biber when needed.}
+
 Projekt można przenieść bez wygenerowanych plików pomocniczych. W Overleaf należy utworzyć projekt przez przesłanie archiwum ZIP, wskazać \texttt{main.tex} jako dokument główny i wybrać LuaLaTeX jako kompilator. Szczegóły opisano w oficjalnej dokumentacji dotyczącej \href{https://docs.overleaf.com/getting-started/creating-a-new-project/uploading-a-project}{przesyłania projektu} oraz \href{https://docs.overleaf.com/getting-started/recompiling-your-project/choosing-a-latex-compiler}{wyboru kompilatora}.
 
-W Prism lub innym środowisku obsługującym projekty LaTeX należy zachować strukturę katalogów, wybrać \texttt{main.tex} jako plik główny i użyć LuaLaTeX. Platforma internetowa może przechowywać własne pliki pomocnicze poza katalogiem projektu i nie musi odwzorowywać lokalnego katalogu \texttt{build}; nie wpływa to na treść dokumentu. Po imporcie trzeba zawsze sprawdzić stronę tytułową, bibliografię, odwołania i polskie znaki.
+W Overleaf lub innym środowisku obsługującym projekty LaTeX należy zachować strukturę katalogów, wybrać \texttt{main.tex} jako plik główny i użyć LuaLaTeX. Platforma internetowa może przechowywać własne pliki pomocnicze poza katalogiem projektu i nie musi odwzorowywać lokalnego katalogu \texttt{build}; nie wpływa to na treść dokumentu. Po imporcie trzeba zawsze sprawdzić stronę tytułową, bibliografię, odwołania i polskie znaki.
 
 Do przenoszenia nie należy dołączać katalogów \texttt{build}, \texttt{tmp}, \texttt{legacy} ani plików takich jak \texttt{*.aux}, \texttt{*.log} i \texttt{*.synctex.gz}. Archiwum utworzone skryptem opisanym w następnym punkcie spełnia te wymagania.
 

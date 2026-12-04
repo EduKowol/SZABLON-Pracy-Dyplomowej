@@ -32,8 +32,8 @@ szablon LaTeX Beamer: [EduKowol/SZABLON-Prezentacji](https://github.com/EduKowol
 Do zalecanej kompilacji lokalnej na Windows potrzebne są **MiKTeX oraz Perl**,
 ponieważ używany przez szablon program `latexmk` jest skryptem napisanym w
 Perlu. Można zainstalować np. [Strawberry Perl](https://strawberryperl.com/),
-a następnie ponownie uruchomić terminal. Edytory internetowe, takie jak Overleaf
-lub Prism, nie wymagają instalowania Perla na komputerze użytkownika.
+a następnie ponownie uruchomić terminal. Overleaf nie wymaga instalowania
+Perla na komputerze użytkownika.
 
 1. Uzupełnij `config/metadata.tex`.
 2. Ustaw `\thesislanguage` na `polish` albo `english`.
@@ -93,6 +93,26 @@ uczelni, zasad finansującego oraz warunków repozytorium danych lub kodu.
 
 ## Kompilacja i porządek w katalogu
 
+### Który sposób kompilacji wybrać?
+
+- **Paczka `basic` w TeXstudio.** Otwórz `main.tex` i wybierz **LuaLaTeX** jako
+  kompilator. Po dodaniu lub zmianie cytowań wykonaj kolejno **LuaLaTeX → Biber
+  → LuaLaTeX → LuaLaTeX**. Pierwsze uruchomienie LuaLaTeX tworzy plik
+  `main.bcf`, którego potrzebuje Biber. Przy domyślnej konfiguracji plik
+  `main.pdf` znajdziesz obok `main.tex`.
+- **Paczka `latexmk` lub pełny szablon.** W terminalu uruchom
+  `latexmk main.tex` albo użyj **Kompiluj i wyświetl** po skonfigurowaniu
+  TeXstudio zgodnie z instrukcją poniżej. LatexMk sam uruchamia LuaLaTeX i Biber
+  tyle razy, ile potrzeba. Otwórz `build/main.pdf`. W tym wariancie pomiń
+  osobne uruchamianie bibliografii przez **F8**.
+- **Overleaf — zalecana paczka `basic`.** Prześlij archiwum
+  `szablon-pracy-dyplomowej-basic.zip`, wybierz `main.tex` jako dokument główny
+  i **LuaLaTeX** jako kompilator. Overleaf sam uruchamia potrzebne przebiegi,
+  w tym Biber. Przy ręcznym przenoszeniu projektu pomiń lokalny plik
+  `latexmkrc` i katalog `build/`.
+
+Poniższa instrukcja pracy z katalogiem `build/` dotyczy wariantu z LatexMk.
+
 Konfiguracja `latexmkrc` kieruje PDF, logi, bibliografię i wszystkie pliki pomocnicze do katalogu `build/`. Katalog główny pozostaje dzięki temu czysty.
 
 Przed pierwszą kompilacją lokalną w Windows sprawdź wymagane programy:
@@ -147,8 +167,8 @@ Generator wymaga Pythona 3. Uruchom go z katalogu głównego repozytorium lub
 skorzystaj z gotowego archiwum w `dist/`.
 
 - `basic` (domyślny) tworzy `dist/szablon-pracy-dyplomowej-basic.zip` bez
-  `latexmkrc`. Nadaje się do lokalnej kompilacji przez LuaLaTeX oraz do Prism
-  i Overleaf.
+  `latexmkrc`. To **zalecana paczka na początek**, zarówno do lokalnej pracy
+  z LuaLaTeX (np. w TeXstudio), jak i do pracy w Overleaf.
 - `latexmk` tworzy `dist/szablon-pracy-dyplomowej-latexmk.zip` z plikiem
   `latexmkrc` do automatycznej kompilacji lokalnej.
 
@@ -167,7 +187,7 @@ Oba warianty zawierają ten sam styl i te same źródła pracy. Wariant
 `basic` wskazuje LuaLaTeX w nagłówku `main.tex`, a `latexmk` korzysta
 z dyrektywy dla LatexMk i dołącza plik `latexmkrc`. Deklaracja
 `\documentclass` znajduje się bezpośrednio w `main.tex`, dzięki czemu edytory
-internetowe, w tym Prism, mogą poprawnie wykryć dokument główny.
+internetowe, w tym Overleaf, mogą poprawnie wykryć dokument główny.
 
 Katalog `dist/` nie jest wykluczony przez `.gitignore`. Obie gotowe paczki ZIP
 mogą dzięki temu być przechowywane w repozytorium i udostępniane użytkownikom

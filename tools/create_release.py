@@ -203,8 +203,9 @@ LuaLaTeX oraz katalog `build/` zostaną wybrane automatycznie.
 """
     return """# Wariant podstawowy
 
-Paczkę można kompilować lokalnie przez LuaLaTeX albo zaimportować do Prism
-lub Overleaf. Nie zawiera pliku `latexmkrc`. W edytorze ustaw:
+To zalecana paczka na początek, zarówno do lokalnej pracy z LuaLaTeX
+(np. w TeXstudio), jak i do pracy w Overleaf.
+Nie zawiera pliku `latexmkrc`. W edytorze ustaw:
 
 - dokument główny: `main.tex`;
 - kompilator: LuaLaTeX.
