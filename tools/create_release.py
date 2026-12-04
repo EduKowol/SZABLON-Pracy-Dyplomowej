@@ -126,7 +126,7 @@ def copy_required(source: Path, destination: Path) -> None:
 
 
 def starter_main(source: str) -> str:
-    """Pozostawia jeden rozdział i usuwa demonstracyjne załączniki."""
+    """Pozostawia jeden rozdział, pomijając załączniki i identyfikator TeXstudio."""
     lines = source.splitlines(keepends=True)
     result: list[str] = []
     in_appendix_list = False
@@ -134,6 +134,8 @@ def starter_main(source: str) -> str:
 
     for line in lines:
         stripped = line.strip()
+        if stripped.casefold().startswith("% !tex document-id"):
+            continue
         if stripped == r"\startthesisappendices":
             in_appendix_list = True
             result.extend(
