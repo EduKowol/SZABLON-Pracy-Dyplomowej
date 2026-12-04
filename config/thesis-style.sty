@@ -254,7 +254,9 @@
   \thesis@warnifdefault{\supervisorname}{dr hab. inż. Imię Nazwisko, prof. uczelni}{Supervisor name is still a placeholder}%
   \thesis@warnifdefault{\keywordspl}{słowo kluczowe 1, słowo kluczowe 2, słowo kluczowe 3}{Polish keywords are still placeholders}%
   \thesis@warnifdefault{\keywordsen}{keyword 1, keyword 2, keyword 3}{English keywords are still placeholders}%
-  \IfFileExists{\universitylogo}{}{\thesis@validationissue{University logo file was not found}}%
+  \ifdefempty{\universitylogo}{}{%
+    \IfFileExists{\universitylogo}{}{\thesis@validationissue{University logo file was not found}}%
+  }%
   \thesis@validateboolean{\showlistoffigures}{showlistoffigures}%
   \thesis@validateboolean{\showlistoftables}{showlistoftables}%
   \thesis@validateboolean{\showlistoflistings}{showlistoflistings}%
@@ -338,9 +340,17 @@
   \hypersetup{pdftitle={\titlepl},pdfauthor={\authorname},pdfsubject={Praca dyplomowa}}%
 \fi
 
+\newcommand{\thesis@titleuniversity}{%
+  {\bfseries\large\mainuniversity\par}\vspace{0.25cm}%
+}
 \newcommand{\makethesistitle}{\begin{titlepage}\thispagestyle{empty}\begin{center}
-\IfFileExists{\universitylogo}{\includegraphics[width=\universitylogowidth]{\universitylogo}\par\vspace{0.7cm}}{}
-{\bfseries\large\mainuniversity\par}\vspace{0.25cm}
+\ifdefempty{\universitylogo}{\thesis@titleuniversity}{%
+  \IfFileExists{\universitylogo}{%
+    \includegraphics[width=\universitylogowidth]{\universitylogo}\par\vspace{0.35cm}%
+    % Logotyp zawiera polską nazwę uczelni.
+    \ifx\thesislanguage\thesis@lang@english\thesis@titleuniversity\fi
+  }{\thesis@titleuniversity}%
+}
 {\large\mainfaculty\par}\vspace{0.15cm}
 {\large\maindepartment\par}\vspace{1.20cm}
 {\bfseries\fontsize{15}{18}\selectfont\MakeUppercase{\thesistypename}\par}\vspace{1.25cm}

@@ -141,7 +141,7 @@ def main() -> int:
             problems.append(f"config/metadata.tex: {field} musi mieć wartość true albo false")
 
     logo = metadata.get("universitylogo")
-    if not logo or not (root / logo).is_file():
+    if logo is None or (logo and not (root / logo).is_file()):
         problems.append(f"nie znaleziono pliku logo: {logo!r}")
 
     main_path = root / "main.tex"
