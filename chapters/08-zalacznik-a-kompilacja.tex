@@ -107,6 +107,26 @@ W Overleaf lub innym środowisku obsługującym projekty LaTeX należy zachować
 
 Do przenoszenia nie należy dołączać katalogów \texttt{build}, \texttt{tmp}, \texttt{legacy} ani plików takich jak \texttt{*.aux}, \texttt{*.log} i \texttt{*.synctex.gz}. Archiwum utworzone skryptem opisanym w następnym punkcie spełnia te wymagania.
 
+\subsection{\ploren{Przekroczony czas kompilacji w Overleaf}{Compile timeout in Overleaf}}
+
+\begin{enumerate}
+  \item \ploren{W menu \emph{Recompile} wybierz \emph{Stop on first error}, aby sprawdzić, czy kompilację blokuje błąd LaTeX.}{In the \emph{Recompile} menu, select \emph{Stop on first error} to check whether a LaTeX error is blocking the build.}
+  \item \ploren{Do podglądu tekstu wypróbuj tryb \emph{Fast [draft]}. Zastępuje on wczytywane ilustracje pustymi ramkami.}{For a text preview, try \emph{Fast [draft]} mode. It replaces included images with empty boxes.}
+  \item \ploren{Końcowy PDF wygeneruj w trybie \emph{Normal}, ze wszystkimi rozdziałami. Jeśli pełna kompilacja nadal przekracza limit, pobierz projekt i skompiluj go lokalnie.}{Generate the final PDF in \emph{Normal} mode with all chapters. If the full build still times out, download the project and compile it locally.}
+\end{enumerate}
+
+\ploren
+  {Aby podejrzeć wybrany rozdział, możesz tymczasowo dodać w pliku \texttt{main.tex}, przed \texttt{\string\begin\{document\}}, poniższe polecenie. Wpisz ścieżkę z odpowiedniego polecenia \texttt{\string\include}, bez rozszerzenia \texttt{.tex}.}
+  {To preview a selected chapter, temporarily add the following command to \texttt{main.tex} before \texttt{\string\begin\{document\}}. Use the path from the corresponding \texttt{\string\include} command without the \texttt{.tex} extension.}
+
+\begin{lstlisting}
+\includeonly{chapters/01-wprowadzenie}
+\end{lstlisting}
+
+\ploren
+  {Przed oddaniem pracy usuń lub zakomentuj to polecenie i skompiluj cały dokument. Do diagnostyki przyda się również \href{https://docs.overleaf.com/troubleshooting-and-support/fixing-and-preventing-compile-timeouts}{instrukcja Overleaf}.}
+  {Before submission, remove or comment out this command and compile the entire document. See the \href{https://docs.overleaf.com/troubleshooting-and-support/fixing-and-preventing-compile-timeouts}{Overleaf troubleshooting guide} for more options.}
+
 \section{Minimalna paczka startowa}
 
 Pełna wersja projektu zawiera przykłady przeznaczone do nauki. Polecenie generujące czystą paczkę dla nowej pracy przedstawiono w listingu~\ref{lst:paczka-startowa}.

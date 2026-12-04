@@ -111,6 +111,9 @@ uczelni, zasad finansującego oraz warunków repozytorium danych lub kodu.
   w tym Biber. Przy ręcznym przenoszeniu projektu pomiń lokalny plik
   `latexmkrc` i katalog `build/`.
 
+  Przy komunikacie **Compile Timeout** skorzystaj z instrukcji w załączniku A
+  („Przekroczony czas kompilacji w Overleaf”) lub z [pomocy Overleaf](https://docs.overleaf.com/troubleshooting-and-support/fixing-and-preventing-compile-timeouts).
+
 Poniższa instrukcja pracy z katalogiem `build/` dotyczy wariantu z LatexMk.
 
 Konfiguracja `latexmkrc` kieruje PDF, logi, bibliografię i wszystkie pliki pomocnicze do katalogu `build/`. Katalog główny pozostaje dzięki temu czysty.
