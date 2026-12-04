@@ -91,6 +91,26 @@ Treść należy uzupełnić w odpowiednich plikach katalogów `frontmatter/` i
 `backmatter/`. Przykładowe oświadczenia trzeba zawsze dostosować do regulaminu
 uczelni, zasad finansującego oraz warunków repozytorium danych lub kodu.
 
+### Oświadczenie o wykorzystaniu AI w Politechnice Opolskiej
+
+Zgodnie z § 7 ust. 5 zasad uczelni do pracy dyplomowej i rozprawy doktorskiej
+dołącza się formularz 2B. W formularzu zaznacz odpowiedź TAK lub NIE.
+Jeśli użycie AI wymaga ujawnienia, opisz je także w treści pracy i omów
+z promotorem lub opiekunem naukowym.
+
+W `config/metadata.tex` ustaw `\showaideclaration` na `true` i pozostaw
+`\aideclarationpdf` puste, aby użyć wersji edytowalnej. Dane pracy są pobierane
+z metadanych. Odpowiedź TAK lub NIE oraz pozostałe pola uzupełnij na początku
+`frontmatter/ai-declaration-editable.tex`. Na liście zastosowań zmień `0` na
+`1` przy każdej wybranej pozycji `\aicheck`. Sprawdź również miejsca na podpis
+autora i potwierdzenie promotora lub opiekuna.
+
+Oryginalny polski wzór jest w `frontmatter/ai-declaration-2b.pdf`. Jeśli składasz
+oryginalny formularz, uzupełnij osobną kopię PDF i wskaż ją w
+`\aideclarationpdf`. Sprawdź w końcowym dokumencie, czy widać wszystkie wpisy
+i podpisy. Dołączenie stron do pracy nie przenosi weryfikowalnego podpisu
+cyfrowego z pliku źródłowego. Zachowaj podpisany oryginał osobno.
+
 ## Kompilacja i porządek w katalogu
 
 ### Który sposób kompilacji wybrać?

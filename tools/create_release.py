@@ -225,6 +225,9 @@ def write_starter_tree(project_root: Path, staging: Path, target: str) -> None:
         copy_required(project_root / "latexmkrc", staging / "latexmkrc")
     for name in SOURCE_DIRS:
         copy_required(project_root / name, staging / name)
+    # Oficjalny wzór jest źródłem szablonu, mimo że ma rozszerzenie PDF.
+    ai_form = Path("frontmatter/ai-declaration-2b.pdf")
+    copy_required(project_root / ai_form, staging / ai_form)
 
     (staging / "WARIANT.md").write_text(variant_readme(target), encoding="utf-8")
 

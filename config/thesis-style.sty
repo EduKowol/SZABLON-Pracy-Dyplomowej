@@ -21,6 +21,9 @@
 \RequirePackage{csquotes,microtype,geometry,setspace,needspace,graphicx}
 \RequirePackage[export]{adjustbox}
 \RequirePackage{pdflscape,placeins}
+\RequirePackage{pdfpages}
+% Zgodność z wcześniejszymi plikami metadata.tex.
+\providecommand{\aideclarationpdf}{}
 % unicode-math (LuaLaTeX/XeLaTeX) i newtxmath (pdfLaTeX) dostarczaja
 % potrzebne symbole matematyczne. Osobne ladowanie amssymb jest zbedne i w
 % nowszych dystrybucjach TeX powoduje konflikt definicji m.in. \Bbbk.
@@ -264,6 +267,13 @@
   \thesis@validateboolean{\showsymbollist}{showsymbollist}%
   \thesis@validateboolean{\showdedication}{showdedication}%
   \thesis@validateboolean{\showaideclaration}{showaideclaration}%
+  \ifdefstring{\showaideclaration}{true}{%
+    \ifdefempty{\aideclarationpdf}{}{%
+    \IfFileExists{\aideclarationpdf}{%
+      \thesis@warnifdefault{\aideclarationpdf}{frontmatter/ai-declaration-2b.pdf}{Select a completed AI declaration PDF in config/metadata.tex}%
+    }{\thesis@validationissue{AI declaration PDF was not found}}%
+    }%
+  }{}%
   \thesis@validateboolean{\showacknowledgements}{showacknowledgements}%
   \thesis@validateboolean{\showfundingstatement}{showfundingstatement}%
   \thesis@validateboolean{\showavailabilitystatement}{showavailabilitystatement}%

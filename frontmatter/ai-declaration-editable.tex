@@ -1,0 +1,108 @@
+% Uzupełnij pola poniżej. Wpisz TAK albo NIE w odpowiedzi o użycie AI.
+% Przy odpowiedzi NIE pola dotyczące narzędzi i ich użycia pozostaw puste.
+\begingroup
+\newcommand{\aidate}{}
+\newcommand{\aidocid}{}
+\newcommand{\aidiscipline}{}
+\newcommand{\aiused}{}
+\newcommand{\aitools}{}
+\newcommand{\aipurposeother}{}
+\newcommand{\aielements}{}
+\newcommand{\aiverification}{}
+\newcommand{\aidiscussion}{}
+\newcommand{\aidiscussiondate}{}
+% W odpowiedzi o omówienie z promotorem wpisz TAK, NIE albo NIE DOTYCZY.
+% Na liście zastosowań poniżej zmień 0 na 1 przy wybranych pozycjach.
+
+\newcommand{\aicheckbox}[1]{%
+  \begingroup\setlength{\fboxsep}{0pt}%
+  \fbox{\makebox[0.95ex][c]{\rule[-0.1ex]{0pt}{0.95ex}\ifstrequal{#1}{1}{\scriptsize\bfseries X}{}}}%
+  \endgroup
+}
+\newcommand{\aicheck}[2]{\item[\aicheckbox{#1}] #2}
+\newcommand{\aianswer}[2]{%
+  \ifdefstring{#1}{#2}{\aicheck{1}{#2}}{\aicheck{0}{#2}}%
+}
+
+\newcommand{\aifield}[2]{%
+  \noindent #1\par\nobreak\smallskip\noindent
+  \ifstrempty{#2}{\dotfill}{\ifdefempty{#2}{\dotfill}{#2}}%
+  \par\smallskip
+}
+\chapter*{Oświadczenie o wykorzystaniu narzędzi AI}
+\phantomsection
+\addcontentsline{toc}{chapter}{\ploren{Oświadczenie o wykorzystaniu narzędzi AI}{Declaration of the use of AI tools}}
+\noindent\emph{Formularz na podstawie załącznika nr 2B do zasad korzystania z narzędzi AI przez studentów i doktorantów Politechniki Opolskiej.}
+
+\section*{Dane podstawowe}
+\aifield{Imię i nazwisko:}{\authorname}
+\ifdefstring{\thesistype}{doctoral}{%
+  \aifield{Identyfikator doktoranta:}{\aidocid}
+  \aifield{Dyscyplina naukowa:}{\aidiscipline}
+  \aifield{Tytuł rozprawy doktorskiej:}{\maintitle}
+}{%
+  \aifield{Numer albumu:}{\albumid}
+  \aifield{Kierunek studiów:}{\mainprogramme}
+  \aifield{Tytuł pracy dyplomowej:}{\maintitle}
+}
+\aifield{Promotor lub opiekun naukowy:}{\supervisorname}
+\aifield{Data złożenia oświadczenia:}{\aidate}
+
+\section*{Informacja o wykorzystaniu AI}
+Czy podczas przygotowywania pracy lub rozprawy korzystano z narzędzi AI w zakresie wymagającym ujawnienia?
+\begin{itemize}
+  \aianswer{\aiused}{TAK}
+  \aianswer{\aiused}{NIE}
+\end{itemize}
+
+\ifdefstring{\aiused}{NIE}{}{%
+  \clearpage
+  \noindent Jeżeli zaznaczono „TAK”, należy wypełnić pozostałe części formularza.
+  \section*{Wykorzystane narzędzia}
+  \aifield{Nazwa narzędzia, usługi lub modelu, jeżeli jest znany:}{\aitools}
+  \section*{Cel i zakres wykorzystania AI}
+  Należy zaznaczyć właściwe zastosowania:
+  \begin{itemize}
+    \aicheck{0}{tworzenie pomysłów lub wariantów rozwiązania;}
+    \aicheck{0}{przygotowanie planu lub struktury pracy dyplomowej albo rozprawy doktorskiej;}
+    \aicheck{0}{korekta językowa własnego tekstu;}
+    \aicheck{0}{tłumaczenie;}
+    \aicheck{0}{przygotowanie streszczenia;}
+    \aicheck{0}{wyjaśnianie pojęć lub zagadnień;}
+    \aicheck{0}{tworzenie lub analiza kodu;}
+    \aicheck{0}{wspieranie obliczeń;}
+    \aicheck{0}{analiza danych;}
+    \aicheck{0}{tworzenie wizualizacji, modeli lub symulacji;}
+    \aicheck{0}{przygotowanie szkicu tekstu, prezentacji lub grafiki;}
+    \aicheck{0}{wskazywanie błędów, ograniczeń lub możliwych ulepszeń;}
+    \aicheck{0}{inne: \ifdefempty{\aipurposeother}{\dotfill}{\aipurposeother}}
+  \end{itemize}
+  \clearpage
+  \section*{Elementy przygotowane lub zmienione z wykorzystaniem AI}
+  \aifield{Rozdziały, fragmenty tekstu, kod, obliczenia lub inne elementy:}{\aielements}
+  \section*{Sposób weryfikacji wyników AI}
+  \aifield{Opis przeprowadzonej weryfikacji:}{\aiverification}
+}
+
+\section*{Oświadczenie autora}
+Oświadczam, że:
+\begin{enumerate}[label=\alph*)]
+  \item informacje podane w niniejszym oświadczeniu są zgodne ze stanem faktycznym;
+  \item wykorzystanie AI było zgodne z zasadami obowiązującymi w Politechnice Opolskiej oraz z wymaganiami określonymi przez promotora lub opiekuna naukowego;
+  \item wyniki uzyskane przy użyciu AI zostały przeze mnie sprawdzone;
+  \item rozumiem i potrafię wyjaśnić treści oraz rozwiązania przedstawione w pracy lub rozprawie;
+  \item ponoszę odpowiedzialność za ostateczną treść i poprawność pracy lub rozprawy;
+  \item wykorzystanie AI nie zastąpiło samodzielnego wykonania elementów pracy lub rozprawy podlegających ocenie.
+\end{enumerate}
+
+\aifield{Podpis studenta lub doktoranta:}{}
+Czy omówiono zakres wykorzystania AI z promotorem lub opiekunem naukowym?
+\begin{itemize}
+  \aianswer{\aidiscussion}{TAK}
+  \aianswer{\aidiscussion}{NIE}
+  \aianswer{\aidiscussion}{NIE DOTYCZY}
+\end{itemize}
+\aifield{Data omówienia:}{\aidiscussiondate}
+\aifield{Potwierdzenie zapoznania się z oświadczeniem przez promotora lub opiekuna naukowego:}{}
+Potwierdzenie zapoznania się z oświadczeniem nie oznacza potwierdzenia kompletności informacji podanych przez autora ani przejęcia odpowiedzialności za sposób wykorzystania AI.
+\endgroup

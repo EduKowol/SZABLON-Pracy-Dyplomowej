@@ -144,6 +144,15 @@ def main() -> int:
     if logo is None or (logo and not (root / logo).is_file()):
         problems.append(f"nie znaleziono pliku logo: {logo!r}")
 
+    if metadata.get("showaideclaration") == "true":
+        declaration = metadata.get("aideclarationpdf", "")
+        if declaration and not (root / declaration).is_file():
+            problems.append(f"nie znaleziono pliku oświadczenia AI: {declaration!r}")
+        elif declaration == "frontmatter/ai-declaration-2b.pdf":
+            problems.append("wskaż uzupełniony formularz 2B w polu aideclarationpdf")
+        elif not declaration and not (root / "frontmatter/ai-declaration-editable.tex").is_file():
+            problems.append("nie znaleziono edytowalnego formularza 2B")
+
     main_path = root / "main.tex"
     if main_path.is_file():
         main_source = strip_latex_comments(read_text(main_path))
