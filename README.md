@@ -111,6 +111,19 @@ oryginalny formularz, uzupełnij osobną kopię PDF i wskaż ją w
 i podpisy. Dołączenie stron do pracy nie przenosi weryfikowalnego podpisu
 cyfrowego z pliku źródłowego. Zachowaj podpisany oryginał osobno.
 
+#### Osobny PDF oświadczenia AI
+
+Plik `oswiadczenie-ai.tex` w obu paczkach korzysta z tych samych metadanych
+i tego samego formularza co praca. Generuje wyłącznie oświadczenie, także gdy
+`\showaideclaration` jest wyłączone w pracy.
+
+- **Paczka podstawowa i TeXstudio.** Otwórz `oswiadczenie-ai.tex` i uruchom
+  **LuaLaTeX**. PDF znajdziesz obok pliku źródłowego.
+- **Overleaf.** Ustaw `oswiadczenie-ai.tex` jako dokument główny, skompiluj
+  przez **LuaLaTeX** i pobierz PDF. Aby wrócić do pracy, wybierz `main.tex`.
+- **LatexMk.** W katalogu projektu uruchom `latexmk oswiadczenie-ai.tex`.
+  Wynik znajdziesz w `build/oswiadczenie-ai.pdf`.
+
 ## Kompilacja i porządek w katalogu
 
 ### Który sposób kompilacji wybrać?

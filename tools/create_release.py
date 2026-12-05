@@ -15,6 +15,7 @@ ROOT_FILES = (
     ".gitignore",
     "README.md",
     "bibliografia.bib",
+    "oswiadczenie-ai.tex",
 )
 SOURCE_DIRS = (
     "assets",

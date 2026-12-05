@@ -1,0 +1,16 @@
+% !TeX program = lualatex
+% !TeX root = oswiadczenie-ai.tex
+
+\input{config/metadata}
+\documentclass[12pt,a4paper,oneside,openany]{report}
+% Wydruk formularza zawsze jest jednostronny i niezależny od widoczności w pracy.
+\renewcommand{\thesisprintmode}{digital}
+\renewcommand{\showaideclaration}{true}
+\usepackage{config/thesis-style}
+\hypersetup{pdftitle={\ploren{Oświadczenie o wykorzystaniu narzędzi AI}{Declaration of the use of AI tools}}}
+
+\begin{document}
+\pagestyle{plain}
+\pagenumbering{arabic}
+\input{frontmatter/ai-declaration}
+\end{document}

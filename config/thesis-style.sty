@@ -55,7 +55,9 @@
 % W wykazie bibliografii wyróżniamy wyłącznie autorów. Ustawienie jest lokalne
 % dla bibliografii, dlatego nie pogrubia nazwisk w cytowaniach w tekście.
 \AtBeginDocument{%
-  \AtBeginBibliography{\DeclareNameWrapperFormat{author}{\mkbibbold{#1}}}%
+  \ifdef{\AtBeginBibliography}{%
+    \AtBeginBibliography{\DeclareNameWrapperFormat{author}{\mkbibbold{#1}}}%
+  }{}%
 }
 \pgfplotsset{compat=1.18}
 \usepgfplotslibrary{statistics}
